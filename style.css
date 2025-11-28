@@ -119,11 +119,9 @@ body {
   font-size: calc(var(--vscode-editor-font-size) + 2px);
 }
 
-
-.line-code-size-nofirst>span>span:nth-child(1) {
+.line-code-size-nofirst > span > span:nth-child(1) {
   font-size: var(--vscode-editor-font-size);
 }
-
 
 #save-container {
   margin-top: 1rem;

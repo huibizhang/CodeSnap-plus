@@ -16,35 +16,29 @@ const setupLines = (node, config) => {
     if (config.showLineNumbers) {
       const lineNum = document.createElement('div');
       lineNum.classList.add('line-number');
-      
+
       // lineNumber click event
       lineNum.onclick = function (e) {
-        var firstRowIsWhiteSpace = this.nextSibling.firstChild.firstChild.innerText.trim() === "";
+        var firstRowIsWhiteSpace = this.nextSibling.firstChild.firstChild.innerText.trim() === '';
 
-        if(this.parentNode.classList.contains("line-focus")) {
-          
-          this.parentNode.classList.remove("line-focus");
-          this.parentNode.classList.add("git-add");
-          this.classList.add('!text-white')
-
-        } else if (this.parentNode.classList.contains("git-add")) {
-
-          this.parentNode.classList.remove("git-add");
-          this.parentNode.classList.add("git-remove");
-          this.classList.add('!text-white')
-
-        } else if (this.parentNode.classList.contains("git-remove")) {
-          
-          this.parentNode.classList.remove("line-focus");
-          this.parentNode.classList.remove("git-add");
-          this.parentNode.classList.remove("git-remove");
-          lineNum.classList.remove('text-white')
-
+        if (this.parentNode.classList.contains('line-focus')) {
+          this.parentNode.classList.remove('line-focus');
+          this.parentNode.classList.add('git-add');
+          this.classList.add('!text-white');
+        } else if (this.parentNode.classList.contains('git-add')) {
+          this.parentNode.classList.remove('git-add');
+          this.parentNode.classList.add('git-remove');
+          this.classList.add('!text-white');
+        } else if (this.parentNode.classList.contains('git-remove')) {
+          this.parentNode.classList.remove('line-focus');
+          this.parentNode.classList.remove('git-add');
+          this.parentNode.classList.remove('git-remove');
+          lineNum.classList.remove('text-white');
         } else {
-          this.parentNode.classList.add("line-focus");
-          this.parentNode.classList.remove("git-add");
-          this.parentNode.classList.remove("git-remove");
-          lineNum.classList.add('!text-white')
+          this.parentNode.classList.add('line-focus');
+          this.parentNode.classList.remove('git-add');
+          this.parentNode.classList.remove('git-remove');
+          lineNum.classList.add('!text-white');
         }
       };
       lineNum.textContent = idx + 1 + config.startLine;
@@ -62,11 +56,11 @@ const setupLines = (node, config) => {
       var char = row.innerText.trim();
 
       const lineCode = document.createElement('span');
-      lineCode.innerHTML = row.innerHTML.split(char).join("");
+      lineCode.innerHTML = row.innerHTML.split(char).join('');
       lineCodeDiv.appendChild(lineCode);
 
       const lineCode1 = document.createElement('span');
-      lineCode1.innerHTML = row.innerHTML.replace(/&nbsp;/ig, "");
+      lineCode1.innerHTML = row.innerHTML.replace(/&nbsp;/gi, '');
       lineCodeDiv.appendChild(lineCode1);
     } else {
       const lineCode = document.createElement('span');

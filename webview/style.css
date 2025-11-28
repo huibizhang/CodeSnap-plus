@@ -852,6 +852,7 @@ body {
 }
 
 #snippet {
+  white-space: pre;
   max-width: 100%;
   word-break: break-all;
   color: var(--vscode-editor-foreground);
